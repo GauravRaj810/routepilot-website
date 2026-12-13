@@ -19,10 +19,14 @@ import {
   ArrowRight,
   Navigation,
   Anchor,
+  Headset,
+  Code2,
+  Briefcase,
+  Cpu,
 } from "lucide-react";
 
 export default function HomePage() {
-  const [activeMode, setActiveMode] = useState<"sea" | "air" | "land">("sea");
+  const [activeMode, setActiveMode] = useState<"sea" | "air" | "land" | "bpo">("sea");
 
   const freightModes = {
     sea: {
@@ -54,6 +58,16 @@ export default function HomePage() {
       image:
         "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85",
       badgeColor: "text-emerald-300 bg-emerald-500/15 border-emerald-400/30",
+    },
+    bpo: {
+      label: "BPO & IT Outsourcing",
+      code: "24/7 GLOBAL DELIVERY",
+      route: "India Delivery Centers → US / UK / EU / Middle East",
+      eta: "Voice, Non-Voice, Back-Office & IT Managed Teams",
+      status: "Dedicated Teams Ready",
+      image:
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85",
+      badgeColor: "text-purple-300 bg-purple-500/15 border-purple-400/30",
     },
   };
 
@@ -98,13 +112,36 @@ export default function HomePage() {
     },
   ];
 
+  const outsourcingServices = [
+    {
+      title: "Customer Support & BPO",
+      desc: "24/7 inbound/outbound voice support, omnichannel helpdesk, and customer retention operations.",
+      icon: Headset,
+    },
+    {
+      title: "IT & Software Outsourcing",
+      desc: "Custom web & cloud application development, IT infrastructure support, and QA engineering.",
+      icon: Code2,
+    },
+    {
+      title: "Back-Office & KPO",
+      desc: "Data processing, logistics documentation, accounting support, and CRM management.",
+      icon: Briefcase,
+    },
+    {
+      title: "Dedicated Offshore Teams",
+      desc: "Scalable Indian talent pods aligned with US, UK, European, and Middle Eastern time zones.",
+      icon: Cpu,
+    },
+  ];
+
   const whyChooseUs = [
     { title: "Multiple Shipping Options", desc: "Compare air, sea, land, and courier modes on one platform.", icon: Globe },
     { title: "International Partner Network", desc: "Direct access to vetted freight forwarders and shipping lines.", icon: Users },
     { title: "Small to Large Cargo", desc: "Flexible handling from 5 kg parcels to 40ft container loads.", icon: Package },
     { title: "Competitive Quotes", desc: "Transparent route pricing tailored to your cargo volume.", icon: ShieldCheck },
     { title: "Dedicated Support", desc: "Single-window human coordination from pickup to delivery.", icon: Headphones },
-    { title: "Simplified Workflow", desc: "Submit once and get matched with the right logistics partner.", icon: Clock },
+    { title: "Global Outsourcing Ready", desc: "Physical trade logistics plus offshore BPO & IT execution.", icon: Clock },
   ];
 
   const customerCategories = [
@@ -114,22 +151,21 @@ export default function HomePage() {
     "SMEs & Startups",
     "Wholesale Traders",
     "E-commerce Brands",
-    "Distributors",
+    "Global Enterprises",
     "International Buyers",
   ];
 
   const steps = [
-    { step: "01", title: "Share Requirement", desc: "Enter origin, destination, cargo type, and weight in 60 seconds." },
-    { step: "02", title: "Partner Matching", desc: "We match your route with verified air, sea, or land operators." },
-    { step: "03", title: "Compare Quotes", desc: "Receive clear transit timelines and competitive shipping rates." },
-    { step: "04", title: "Dispatch & Track", desc: "Confirm your booking and move cargo globally with confidence." },
+    { step: "01", title: "Share Requirement", desc: "Submit your cargo route or outsourcing scope in 60 seconds." },
+    { step: "02", title: "Solution Matching", desc: "We match you with verified freight lines or dedicated delivery teams." },
+    { step: "03", title: "Compare Proposals", desc: "Receive clear timelines, SLA terms, and competitive commercial rates." },
+    { step: "04", title: "Execute & Scale", desc: "Launch your shipment or offshore operations smoothly with full support." },
   ];
 
   return (
     <div className="overflow-x-hidden">
-      {/* Enterprise Dark Hero Section with Real Cinematic Vessel/Cargo Showcase */}
+      {/* Enterprise Dark Hero Section */}
       <section className="relative bg-[#060D1F] text-white overflow-hidden border-b border-slate-800">
-        {/* Subtle Background Vessel Texture */}
         <div
           className="absolute inset-0 bg-cover bg-center opacity-15 scale-105 transition-all duration-1000"
           style={{ backgroundImage: `url('${currentMode.image}')` }}
@@ -142,10 +178,10 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                India’s Export, Import & Global Freight Partner
+                Global Logistics, Export-Import & Outsourcing Partner
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
                 Scale Your Business Globally with{" "}
                 <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
                   Confidence.
@@ -153,7 +189,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed">
-                RoutePilot connects Indian manufacturers, exporters, and importers with trusted international shipping lines, air cargo operators, and freight partners.
+                RoutePilot connects businesses with trusted international shipping lines, air cargo operators, and offshore BPO & IT outsourcing teams to simplify global growth.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
@@ -179,57 +215,68 @@ export default function HomePage() {
                   <p className="text-xs text-slate-400 mt-1">Air, Sea & Land Cargo</p>
                 </div>
                 <div>
-                  <p className="text-lg sm:text-xl font-extrabold text-sky-400">FCL & LCL</p>
-                  <p className="text-xs text-slate-400 mt-1">Container Freight</p>
+                  <p className="text-lg sm:text-xl font-extrabold text-sky-400">BPO & IT</p>
+                  <p className="text-xs text-slate-400 mt-1">Global Outsourcing</p>
                 </div>
                 <div>
                   <p className="text-lg sm:text-xl font-extrabold text-amber-300">Pan-India</p>
-                  <p className="text-xs text-slate-400 mt-1">Port & Airport Reach</p>
+                  <p className="text-xs text-slate-400 mt-1">Global Delivery Reach</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Interactive Real-World Freight Showcase Card */}
+            {/* Right Interactive Showcase Card */}
             <div className="lg:col-span-6">
               <div className="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
-                {/* Interactive Mode Tabs */}
-                <div className="grid grid-cols-3 gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 mb-4">
+                {/* 4 Interactive Mode Tabs */}
+                <div className="grid grid-cols-4 gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 mb-4">
                   <button
                     type="button"
                     onClick={() => setActiveMode("sea")}
-                    className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition ${
                       activeMode === "sea"
                         ? "bg-sky-500 text-slate-950 shadow-md"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    <Ship className="w-4 h-4" /> Sea Freight
+                    <Ship className="w-3.5 h-3.5" /> Sea
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveMode("air")}
-                    className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition ${
                       activeMode === "air"
                         ? "bg-sky-500 text-slate-950 shadow-md"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    <Plane className="w-4 h-4" /> Air Cargo
+                    <Plane className="w-3.5 h-3.5" /> Air
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveMode("land")}
-                    className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition ${
                       activeMode === "land"
                         ? "bg-sky-500 text-slate-950 shadow-md"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    <Truck className="w-4 h-4" /> Land Fleet
+                    <Truck className="w-3.5 h-3.5" /> Land
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveMode("bpo")}
+                    className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition ${
+                      activeMode === "bpo"
+                        ? "bg-sky-500 text-slate-950 shadow-md"
+                        : "text-slate-400 hover:text-white"
+                    }`}
+                  >
+                    <Headset className="w-3.5 h-3.5" /> BPO & IT
                   </button>
                 </div>
 
-                {/* Real High-Res Cargo Visual with Subtle Motion */}
+                {/* High-Res Visual */}
                 <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-800 group">
                   <img
                     src={currentMode.image}
@@ -238,7 +285,6 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
 
-                  {/* Top Live Pill */}
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md border border-white/10 text-white text-[11px] font-bold px-3 py-1 rounded-full">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -251,11 +297,10 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  {/* Bottom Telemetry Overlay */}
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="bg-slate-950/85 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4">
                       <div className="flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-wider">
-                        <Navigation className="w-3.5 h-3.5" /> Active Trade Corridor
+                        <Navigation className="w-3.5 h-3.5" /> Active Global Corridor
                       </div>
                       <p className="mt-1 text-sm sm:text-base font-bold text-white">
                         {currentMode.route}
@@ -266,19 +311,18 @@ export default function HomePage() {
                           href="/quote"
                           className="text-sky-400 hover:text-sky-300 font-bold inline-flex items-center gap-1"
                         >
-                          Book Route <ArrowUpRight className="w-3.5 h-3.5" />
+                          Enquire Now <ArrowUpRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom Quick Port Strip */}
                 <div className="mt-4 flex items-center justify-between px-2 text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <Anchor className="w-3.5 h-3.5 text-sky-400" /> Nhava Sheva • Mundra • Chennai • Delhi Air
+                    <Anchor className="w-3.5 h-3.5 text-sky-400" /> Freight Logistics • BPO • IT Services
                   </span>
-                  <span className="text-slate-300 font-semibold">150+ Global Ports</span>
+                  <span className="text-slate-300 font-semibold">Global Coverage</span>
                 </div>
               </div>
             </div>
@@ -290,24 +334,27 @@ export default function HomePage() {
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <span className="text-sky-600 font-bold text-xs uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full">
-            Your Gateway to Global Trade
+            Your Gateway to Global Trade & Outsourcing
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Making International Shipping Effortless for Indian Businesses
+            End-to-End Cargo Logistics & Global Business Outsourcing
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed text-base sm:text-lg">
-            At RoutePilot, we bridge the gap between Indian exporters, importers, and global freight networks—coordinating seamless air, sea, and land cargo movement from small parcels to full commercial containers.
+            At RoutePilot, we bridge Indian enterprises with international markets—combining reliable air, sea, and land freight coordination with scalable offshore BPO, IT, and back-office outsourcing solutions.
           </p>
         </div>
       </section>
 
-      {/* Core Services */}
+      {/* Division 1: Core Freight & Shipping Services */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">Our Core Services</h2>
+            <span className="text-sky-600 font-bold text-xs uppercase tracking-widest">Division 01</span>
+            <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-slate-900">
+              Export, Import & Freight Services
+            </h2>
             <p className="mt-3 text-slate-600">
-              End-to-end freight and cargo coordination engineered for speed and reliability.
+              End-to-end physical cargo coordination engineered for speed and reliability.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -335,13 +382,56 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Division 2: Dedicated BPO, IT & Global Outsourcing Section */}
+      <section className="py-20 bg-[#060D1F] text-white border-y border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+            <div>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-purple-300 bg-purple-500/15 border border-purple-400/30 px-3 py-1 rounded-full">
+                Division 02 • Service Export & Outsourcing
+              </span>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
+                BPO, IT Services & Global Outsourcing
+              </h2>
+              <p className="mt-3 text-slate-300 max-w-2xl">
+                Beyond physical supply chains, RoutePilot enables international businesses to scale operations through dedicated Indian BPO, IT engineering, and back-office outsourcing teams.
+              </p>
+            </div>
+            <Link
+              href="/quote"
+              className="shrink-0 inline-flex items-center gap-2 bg-white text-slate-950 hover:bg-sky-400 font-bold px-6 py-3 rounded-xl transition"
+            >
+              Discuss Outsourcing <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {outsourcingServices.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-slate-900/90 border border-slate-800 hover:border-purple-400/60 p-6 rounded-2xl transition"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center mb-4">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose RoutePilot */}
-      <section className="py-20 bg-white border-y border-slate-200">
+      <section className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">Why Choose RoutePilot?</h2>
             <p className="mt-3 text-slate-600">
-              Modern logistics coordination built to save time, reduce friction, and scale your trade.
+              Modern logistics & outsourcing coordination built to save time, reduce cost, and scale globally.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -418,7 +508,7 @@ export default function HomePage() {
             Ready to Take Your Business Global?
           </h2>
           <p className="mt-3 text-sky-100 text-lg">
-            Share your shipment details today and get matched with reliable international logistics partners.
+            Share your shipping or outsourcing requirements today and get matched with reliable global partners.
           </p>
           <div className="mt-8">
             <Link
