@@ -28,7 +28,6 @@ export default function ServicesPage() {
     { name: "Agriculture", detail: "Agricultural export shipping" },
     { name: "Textile", detail: "Fabric and garment shipping" },
     { name: "Manufacturing", detail: "Industrial cargo" },
-    { name: "Pharmaceuticals", detail: "Regulated cargo coordination" },
     { name: "Engineering", detail: "Machinery and equipment" },
     { name: "FMCG", detail: "Commercial product transportation" },
     { name: "Electronics", detail: "Electronics cargo" },
@@ -40,9 +39,9 @@ export default function ServicesPage() {
   return (
     <div className="bg-slate-50">
       {/* Header */}
-      <section className="bg-slate-900 text-white py-16">
+      <section className="bg-[#060D1F] text-white py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sky-400 text-sm font-semibold uppercase tracking-wider">Global Logistics</p>
+          <p className="text-sky-400 text-sm font-semibold uppercase tracking-wider">lauda mera</p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-bold">Export, Import & Shipping Solutions</h1>
           <p className="mt-4 max-w-3xl text-slate-300 text-lg">
             Comprehensive air, sea, and land cargo coordination tailored for Indian exporters, importers, and growing enterprises.
@@ -73,7 +72,7 @@ export default function ServicesPage() {
             </ul>
             <Link
               href="/quote"
-              className="mt-6 inline-block bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg"
+              className="mt-6 inline-block bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition"
             >
               Get Export Quote
             </Link>
@@ -99,7 +98,7 @@ export default function ServicesPage() {
             </ul>
             <Link
               href="/quote"
-              className="mt-6 inline-block bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg"
+              className="mt-6 inline-block bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition"
             >
               Get Import Quote
             </Link>
@@ -136,13 +135,13 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        {/* Industries We Serve */}
+        {/* Industries We Serve (9 Industries - Clean 3x3 Grid) */}
         <div>
           <h2 className="text-2xl font-bold text-slate-900 text-center mb-8">Industries We Serve</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {industries.map((ind) => (
-              <div key={ind.name} className="bg-white p-4 rounded-xl border border-slate-200">
-                <h4 className="font-bold text-slate-900 text-sm">{ind.name}</h4>
+              <div key={ind.name} className="bg-white p-5 rounded-xl border border-slate-200 hover:border-sky-400 transition">
+                <h4 className="font-bold text-slate-900 text-base">{ind.name}</h4>
                 <p className="text-xs text-slate-500 mt-1">{ind.detail}</p>
               </div>
             ))}
