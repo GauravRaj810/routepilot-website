@@ -1,11 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Handshake, ShieldCheck } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import { Send, Handshake, ShieldCheck, CheckCircle2, Loader2 } from "lucide-react";
 
 const WHATSAPP_NUMBER = "919999999999";
 
 export default function QuoteAndPartnerPage() {
+  const [quoteLoading, setQuoteLoading] = useState(false);
+  const [quoteSuccess, setQuoteSuccess] = useState(false);
+
+  const [partnerLoading, setPartnerLoading] = useState(false);
+  const [partnerSuccess, setPartnerSuccess] = useState(false);
+
   const [quote, setQuote] = useState({
     shipmentType: "Export from India",
     originCountry: "India",
@@ -43,44 +50,109 @@ export default function QuoteAndPartnerPage() {
   const inputClass =
     "w-full bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 rounded-xl px-4 py-3 text-sm outline-none transition";
 
-  const handleQuoteSubmit = (e: React.FormEvent) => {
+  const handleQuoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const text =
-      `*NEW ENQUIRY - ROUTEPILOT*%0A%0A` +
-      `*Type:* ${quote.shipmentType}%0A` +
-      `*Route / Region:* ${quote.originCity}, ${quote.originCountry} ➡️ ${quote.destCity}, ${quote.destCountry}%0A` +
-      `*Mode / Division:* ${quote.method}%0A` +
-      `*Scope / Cargo:* ${quote.cargoType} | Weight/Seats: ${quote.weight} | Pkgs: ${quote.packages || "N/A"}%0A` +
-      `*Dimensions:* ${quote.dimensions || "N/A"} | Target Date: ${quote.shipmentDate || "Flexible"}%0A%0A` +
-      `*Company:* ${quote.companyName}%0A` +
-      `*Contact:* ${quote.contactPerson} (${quote.phone})%0A` +
-      `*Email:* ${quote.email}%0A` +
-      `*GST:* ${quote.gst || "N/A"}%0A` +
-      `*Notes:* ${quote.notes || "None"}`;
+    setQuoteLoading(true);
+    setQuoteSuccess(false);
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    const { error } = await supabase.from("quotes").insert([
+      {
+        shipment_type: quote.shipmentType,
+        origin_country: quote.originCountry,
+        origin_city: quote.originCity,
+        dest_country: quote.destCountry,
+        dest_city: quote.destCity,
+        method: quote.method,
+        cargo_type: quote.cargoType,
+        weight: quote.weight,
+        dimensions: quote.dimensions,
+        packages: quote.packages,
+        shipment_date: quote.shipmentDate,
+        company_name: quote.companyName,
+        contact_person: quote.contactPerson,
+        email: quote.email,
+        phone: quote.phone,
+        gst: quote.gst,
+        notes: quote.notes,
+      },
+    ]);
+
+    setQuoteLoading(false);
+
+    if (error) {
+      alert("Submission error: " + error.message);
+      return;
+    }
+
+    setQuoteSuccess(true);
+    setQuote({
+      shipmentType: "Export from India",
+      originCountry: "India",
+      originCity: "",
+      destCountry: "",
+      destCity: "",
+      method: "Sea Freight (FCL / LCL)",
+      cargoType: "",
+      weight: "",
+      dimensions: "",
+      packages: "",
+      shipmentDate: "",
+      companyName: "",
+      contactPerson: "",
+      email: "",
+      phone: "",
+      gst: "",
+      notes: "",
+    });
   };
 
-  const handlePartnerSubmit = (e: React.FormEvent) => {
+  const handlePartnerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const text =
-      `*NEW PARTNER REGISTRATION - ROUTEPILOT*%0A%0A` +
-      `*Company:* ${partner.companyName}%0A` +
-      `*Representative:* ${partner.contactPerson}%0A` +
-      `*Phone:* ${partner.phone} | Email: ${partner.email}%0A` +
-      `*Location:* ${partner.city}, ${partner.country}%0A` +
-      `*Services:* ${partner.services}%0A` +
-      `*Countries Served:* ${partner.operatingCountries}%0A` +
-      `*Website:* ${partner.website || "N/A"}%0A` +
-      `*Registration:* ${partner.regDetails || "N/A"}%0A` +
-      `*Message:* ${partner.message || "None"}`;
+    setPartnerLoading(true);
+    setPartnerSuccess(false);
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    const { error } = await supabase.from("partners").insert([
+      {
+        company_name: partner.companyName,
+        contact_person: partner.contactPerson,
+        email: partner.email,
+        phone: partner.phone,
+        country: partner.country,
+        city: partner.city,
+        services: partner.services,
+        operating_countries: partner.operatingCountries,
+        website: partner.website,
+        reg_details: partner.regDetails,
+        message: partner.message,
+      },
+    ]);
+
+    setPartnerLoading(false);
+
+    if (error) {
+      alert("Partner registration error: " + error.message);
+      return;
+    }
+
+    setPartnerSuccess(true);
+    setPartner({
+      companyName: "",
+      contactPerson: "",
+      email: "",
+      phone: "",
+      country: "India",
+      city: "",
+      services: "",
+      operatingCountries: "",
+      website: "",
+      regDetails: "",
+      message: "",
+    });
   };
 
   return (
     <div className="bg-slate-100">
-      {/* Modern Dark Header */}
+      {/* Header */}
       <section className="bg-[#060D1F] text-white py-14 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <span className="inline-flex items-center gap-1.5 text-sky-400 text-xs font-bold uppercase tracking-widest bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-full">
@@ -96,7 +168,7 @@ export default function QuoteAndPartnerPage() {
       </section>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-14">
-        {/* Form 1: Request a Quote / Outsourcing Proposal */}
+        {/* Form 1: Request a Quote / Proposal */}
         <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
           <div className="bg-gradient-to-r from-slate-900 to-slate-800 px-6 sm:px-10 py-6 text-white">
             <h2 className="text-xl sm:text-2xl font-bold">Request a Quote / Proposal</h2>
@@ -106,6 +178,26 @@ export default function QuoteAndPartnerPage() {
           </div>
 
           <form onSubmit={handleQuoteSubmit} className="p-6 sm:p-10 space-y-7">
+            {quoteSuccess && (
+              <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-2xl flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+                  <div>
+                    <p className="font-bold text-sm">Enquiry Submitted Successfully!</p>
+                    <p className="text-xs text-emerald-700">Our global coordination team has received your request and will contact you shortly.</p>
+                  </div>
+                </div>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20RoutePilot,%20I%20just%20submitted%20an%20enquiry%20on%20your%20website.`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg"
+                >
+                  Chat on WhatsApp
+                </a>
+              </div>
+            )}
+
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-sky-600 mb-2">
                 Step 1: Enquiry Category
@@ -165,9 +257,11 @@ export default function QuoteAndPartnerPage() {
 
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-sky-500/25 transition"
+              disabled={quoteLoading}
+              className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-60 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-sky-500/25 transition"
             >
-              <Send className="w-4 h-4" /> Submit Enquiry
+              {quoteLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-4 h-4" />}
+              {quoteLoading ? "Submitting..." : "Submit Enquiry"}
             </button>
           </form>
         </div>
@@ -185,6 +279,16 @@ export default function QuoteAndPartnerPage() {
           </div>
 
           <form onSubmit={handlePartnerSubmit} className="p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {partnerSuccess && (
+              <div className="sm:col-span-2 bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-2xl flex items-center gap-3">
+                <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+                <div>
+                  <p className="font-bold text-sm">Partner Application Received!</p>
+                  <p className="text-xs text-emerald-700">Thank you for registering with RoutePilot. Our partnership team will review your profile.</p>
+                </div>
+              </div>
+            )}
+
             <input required placeholder="Company Name *" value={partner.companyName} onChange={(e) => setPartner({ ...partner, companyName: e.target.value })} className={inputClass} />
             <input required placeholder="Contact Person *" value={partner.contactPerson} onChange={(e) => setPartner({ ...partner, contactPerson: e.target.value })} className={inputClass} />
             <input required type="email" placeholder="Business Email *" value={partner.email} onChange={(e) => setPartner({ ...partner, email: e.target.value })} className={inputClass} />
@@ -198,9 +302,11 @@ export default function QuoteAndPartnerPage() {
             <textarea rows={3} placeholder="Additional Information" value={partner.message} onChange={(e) => setPartner({ ...partner, message: e.target.value })} className={`${inputClass} sm:col-span-2`} />
             <button
               type="submit"
-              className="sm:col-span-2 bg-slate-950 hover:bg-slate-800 text-white font-bold py-4 rounded-xl shadow-lg transition"
+              disabled={partnerLoading}
+              className="sm:col-span-2 bg-slate-950 hover:bg-slate-800 disabled:opacity-60 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2"
             >
-              Submit Partner Registration
+              {partnerLoading && <Loader2 className="w-5 h-5 animate-spin" />}
+              {partnerLoading ? "Registering..." : "Submit Partner Registration"}
             </button>
           </form>
         </div>
