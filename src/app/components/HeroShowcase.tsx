@@ -13,7 +13,6 @@ export default function HeroShowcase() {
     PillarKey,
     {
       label: string;
-      subtitle: string;
       icon: typeof Ship;
       statusBadge: string;
       rightBadge: string;
@@ -25,7 +24,6 @@ export default function HeroShowcase() {
   > = {
     logistics: {
       label: "Logistics",
-      subtitle: "Export, Import & Freight",
       icon: Ship,
       statusBadge: "Active Freight Corridors",
       rightBadge: "SEA • AIR • LAND",
@@ -37,7 +35,6 @@ export default function HeroShowcase() {
     },
     bpo: {
       label: "BPO",
-      subtitle: "Back Office & Support",
       icon: Headphones,
       statusBadge: "Dedicated Teams Ready",
       rightBadge: "24/7 GLOBAL DELIVERY",
@@ -49,7 +46,6 @@ export default function HeroShowcase() {
     },
     it: {
       label: "IT Services",
-      subtitle: "Software & Digital Solutions",
       icon: Laptop,
       statusBadge: "Engineering Pods Active",
       rightBadge: "SOFTWARE • CLOUD • DIGITAL",
@@ -64,8 +60,8 @@ export default function HeroShowcase() {
   const current = pillars[active];
 
   return (
-    <div className="bg-[#0B162C]/95 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-2xl">
-      {/* Clean 3 Verticals Tabs */}
+    <div className="bg-[#0B162C]/90 border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl">
+      {/* Sleek 3 Pill Tabs matching screenshot */}
       <div className="grid grid-cols-3 gap-2 bg-[#060D1F] p-1.5 rounded-2xl border border-slate-800/80">
         {(Object.keys(pillars) as PillarKey[]).map((key) => {
           const item = pillars[key];
@@ -77,42 +73,32 @@ export default function HeroShowcase() {
               key={key}
               type="button"
               onClick={() => setActive(key)}
-              className={`flex flex-col items-center justify-center text-center py-2.5 px-2 rounded-xl transition-all duration-300 cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                 isSelected
                   ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25"
                   : "text-slate-300 hover:text-white hover:bg-slate-800/60"
               }`}
             >
-              <div className="flex items-center gap-1.5">
-                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-slate-950" : "text-sky-400"}`} />
-                <span className="text-xs sm:text-sm font-extrabold">{item.label}</span>
-              </div>
-              <span
-                className={`text-[10px] mt-0.5 line-clamp-1 ${
-                  isSelected ? "text-slate-900 font-bold" : "text-slate-400"
-                }`}
-              >
-                {item.subtitle}
-              </span>
+              <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-slate-950" : "text-sky-400"}`} />
+              <span>{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Main Photo Showcase Frame */}
+      {/* Photo Showcase Frame */}
       <div
         key={active}
         className="relative mt-4 h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-800"
-        style={{ animation: "fadeIn 0.4s ease-out" }}
+        style={{ animation: "fadeIn 0.35s ease-out" }}
       >
         <img
           src={current.bgImage}
           alt={current.label}
-          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-700"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#060D1F]/65 to-[#060D1F]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#060D1F]/65 to-[#060D1F]/25" />
 
-        {/* Top Badges */}
         <div className="relative z-10 p-4 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-slate-950/75 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -123,7 +109,6 @@ export default function HeroShowcase() {
           </span>
         </div>
 
-        {/* Bottom Overlay */}
         <div className="absolute bottom-0 inset-x-0 z-10 p-4 sm:p-5">
           <p className="text-[11px] font-bold uppercase tracking-widest text-sky-400 flex items-center gap-1.5">
             <span>↗</span> {current.corridorTag}
@@ -143,7 +128,7 @@ export default function HeroShowcase() {
         </div>
       </div>
 
-      {/* Bottom Footer Strip */}
+      {/* Bottom Bar */}
       <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs px-1">
         <span className="font-semibold text-slate-200">
           India-Based Operations → Global Business Support
