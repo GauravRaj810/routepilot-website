@@ -35,9 +35,9 @@ export default function TypewriterHeadline() {
   }, [charIndex, deleting, phraseIndex]);
 
   return (
-    <span className="text-sky-400 inline-block min-h-[1.2em]">
+    <span className="text-sky-400 block h-[2.45em] overflow-hidden">
       {PHRASES[phraseIndex].slice(0, charIndex)}
-      <span className="inline-block w-[3px] h-[0.9em] bg-sky-400 ml-1 align-middle animate-pulse" />
+      <span className="inline-block w-[3px] h-[0.88em] bg-sky-400 ml-1 align-middle animate-pulse" />
     </span>
   );
 }
