@@ -141,7 +141,7 @@ export default function HomePage() {
             >
               Scale Your Business{" "}
               <br className="hidden sm:inline" />
-              <TypewriterHeadline />
+              <span className="text-sky-400">Globally with Confidence.</span>
             </h1>
 
             <p
