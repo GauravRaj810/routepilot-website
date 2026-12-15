@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
-import { Ship, Headphones, Laptop, ArrowRight, Globe2, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Ship, Headphones, Laptop, ArrowRight, Globe2, ShieldCheck } from "lucide-react";
+import HeroShowcase from "./components/HeroShowcase";
 
 export default function HomePage() {
   return (
@@ -37,7 +38,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Bottom Three Highlights (Equal importance to all 3 verticals) */}
+            {/* Bottom Three Highlights */}
             <div className="pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
                 <p className="text-base font-extrabold text-white">Global Logistics</p>
@@ -54,59 +55,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Column: 3-Service Banner Card */}
+          {/* Right Column: Interactive 3-Pillar Animated Card */}
           <div className="lg:col-span-6">
-            <div className="bg-white text-slate-900 rounded-3xl p-7 sm:p-9 shadow-2xl border border-slate-200">
-              <div className="border-b border-slate-100 pb-4">
-                <p className="text-lg font-extrabold tracking-tight text-slate-950">ROUTEPILOT</p>
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mt-0.5">
-                  GLOBAL BUSINESS SOLUTIONS
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-8 border-b border-slate-100">
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                    <Ship className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-sm font-extrabold tracking-wide text-slate-950">LOGISTICS</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Export, Import & Freight</p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                    <Headphones className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-sm font-extrabold tracking-wide text-slate-950">BPO</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Back Office & Support</p>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                    <Laptop className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-sm font-extrabold tracking-wide text-slate-950">IT SERVICES</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Software & Digital Solutions</p>
-                </div>
-              </div>
-
-              <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm sm:text-base font-bold text-slate-900">
-                    India-Based Operations → Global Business Support
-                  </p>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Serving businesses across international markets.
-                  </p>
-                </div>
-                <Link
-                  href="/quote"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700 shrink-0"
-                >
-                  Enquire Now <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+            <HeroShowcase />
           </div>
         </div>
       </section>
