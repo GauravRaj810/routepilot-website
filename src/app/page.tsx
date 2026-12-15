@@ -18,7 +18,7 @@ import {
   Building2,
 } from "lucide-react";
 import HeroShowcase from "./components/HeroShowcase";
-import TypewriterHeadline from "./components/TypewriterHeadline";
+
 import Reveal from "./components/Reveal";
 
 export default function HomePage() {
