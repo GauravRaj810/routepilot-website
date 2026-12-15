@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Ship, Headphones, Laptop, ArrowUpRight, Globe2, CheckCircle2, Sparkles } from "lucide-react";
+import { Ship, Headphones, Laptop, ArrowUpRight } from "lucide-react";
 
 type PillarKey = "logistics" | "bpo" | "it";
 
@@ -12,76 +12,57 @@ export default function HeroShowcase() {
   const pillars: Record<
     PillarKey,
     {
-      label: string;
-      shortDesc: string;
+      tabLabel: string;
       icon: typeof Ship;
-      badgeLeft: string;
-      badgeRight: string;
-      tag: string;
+      statusBadge: string;
+      rightBadge: string;
+      corridorTag: string;
       headline: string;
       subtext: string;
-      highlights: string[];
-      footerLeft: string;
+      bgImage: string;
     }
   > = {
     logistics: {
-      label: "LOGISTICS",
-      shortDesc: "Export, Import & Freight",
+      tabLabel: "Logistics",
       icon: Ship,
-      badgeLeft: "Active Freight Corridors",
-      badgeRight: "SEA • AIR • LAND",
-      tag: "GLOBAL SUPPLY CHAIN",
-      headline: "India Ports & Airports → Worldwide Trade",
-      subtext: "FCL/LCL Sea Cargo, Express Air Freight, Customs Clearance & Door-to-Door Delivery",
-      highlights: ["Export from India", "Import into India", "Multi-Modal Tracking"],
-      footerLeft: "Export, Import & Freight Coordination",
+      statusBadge: "Active Freight Corridors",
+      rightBadge: "SEA • AIR • LAND",
+      corridorTag: "GLOBAL SUPPLY CHAIN",
+      headline: "India Ports & Airports → Global Markets",
+      subtext: "Export, Import & Multi-Modal Freight Forwarding",
+      bgImage:
+        "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
     },
     bpo: {
-      label: "BPO",
-      shortDesc: "Back Office & Support",
+      tabLabel: "BPO",
       icon: Headphones,
-      badgeLeft: "Dedicated Teams Ready",
-      badgeRight: "24/7 GLOBAL DELIVERY",
-      tag: "BUSINESS PROCESS OUTSOURCING",
-      headline: "India Delivery Centers → US / UK / EU / ME",
-      subtext: "Voice & Non-Voice Support, Order Processing, Data Management & KPO Operations",
-      highlights: ["Omnichannel Support", "Back-Office Ops", "Scalable Shift Teams"],
-      footerLeft: "Back Office & Customer Support",
+      statusBadge: "Dedicated Teams Ready",
+      rightBadge: "24/7 GLOBAL DELIVERY",
+      corridorTag: "ACTIVE GLOBAL CORRIDOR",
+      headline: "India Delivery Centers → US / UK / EU / Middle East",
+      subtext: "Back Office, Voice, Non-Voice & Managed Support",
+      bgImage:
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
     },
     it: {
-      label: "IT SERVICES",
-      shortDesc: "Software & Digital Solutions",
+      tabLabel: "IT Services",
       icon: Laptop,
-      badgeLeft: "Agile Engineering Pods",
-      badgeRight: "CLOUD • WEB • AI",
-      tag: "TECHNOLOGY & DIGITAL",
-      headline: "Offshore Tech Teams → Global Enterprises",
-      subtext: "Custom Web & App Development, Cloud Infrastructure, QA & Managed IT Support",
-      highlights: ["Full-Stack Development", "Dedicated Engineers", "24/7 Tech Ops"],
-      footerLeft: "Software & Digital Solutions",
+      statusBadge: "Engineering Pods Active",
+      rightBadge: "SOFTWARE • CLOUD • DIGITAL",
+      corridorTag: "TECHNOLOGY OUTSOURCING",
+      headline: "Offshore Tech Hubs → Worldwide Enterprises",
+      subtext: "Custom Software, Web Apps & Digital Solutions",
+      bgImage:
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
     },
   };
 
   const current = pillars[active];
-  const ActiveIcon = current.icon;
 
   return (
-    <div className="bg-slate-900/90 backdrop-blur border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-sky-950/40">
-      {/* Top Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-        <div>
-          <p className="text-sm font-extrabold tracking-wider text-white">ROUTEPILOT</p>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-sky-400">
-            Global Business Solutions
-          </p>
-        </div>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300 bg-slate-800/90 border border-slate-700 px-3 py-1 rounded-full">
-          <Globe2 className="w-3.5 h-3.5 text-sky-400" /> Click to Explore
-        </span>
-      </div>
-
-      {/* 3 Interactive Tabs */}
-      <div className="grid grid-cols-3 gap-2.5 mt-5">
+    <div className="bg-[#0B162C]/90 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-2xl">
+      {/* Top 3 Pill Tabs (matching original dark pill bar) */}
+      <div className="grid grid-cols-3 gap-2 bg-[#060D1F] p-1.5 rounded-2xl border border-slate-800/80">
         {(Object.keys(pillars) as PillarKey[]).map((key) => {
           const item = pillars[key];
           const Icon = item.icon;
@@ -92,79 +73,68 @@ export default function HeroShowcase() {
               key={key}
               type="button"
               onClick={() => setActive(key)}
-              className={`text-left p-3 sm:p-3.5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                 isSelected
-                  ? "bg-sky-500 text-slate-950 border-sky-400 shadow-lg shadow-sky-500/25 -translate-y-0.5"
-                  : "bg-slate-950/70 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-900"
+                  ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25"
+                  : "text-slate-300 hover:text-white hover:bg-slate-800/60"
               }`}
             >
-              <div className="flex items-center justify-between mb-1.5">
-                <Icon className={`w-4 h-4 ${isSelected ? "text-slate-950" : "text-sky-400"}`} />
-                {isSelected && <Sparkles className="w-3.5 h-3.5 text-slate-950 animate-pulse" />}
-              </div>
-              <p className={`text-xs font-extrabold tracking-wide ${isSelected ? "text-slate-950" : "text-white"}`}>
-                {item.label}
-              </p>
-              <p className={`text-[11px] leading-snug mt-0.5 line-clamp-1 ${isSelected ? "text-slate-900 font-medium" : "text-slate-400"}`}>
-                {item.shortDesc}
-              </p>
+              <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-slate-950" : "text-sky-400"}`} />
+              <span>{item.tabLabel}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Animated Active Content Panel */}
+      {/* Main Photo Showcase Frame with Dark Gradient Overlay */}
       <div
         key={active}
-        className="mt-5 bg-gradient-to-br from-slate-950 via-[#09152E] to-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 transition-all duration-300 animate-[fadeIn_0.35s_ease-out]"
+        className="relative mt-4 h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-800 transition-all duration-500"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            {current.badgeLeft}
+        <img
+          src={current.bgImage}
+          alt={current.tabLabel}
+          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-700"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#060D1F]/70 to-[#060D1F]/35" />
+
+        {/* Top Badges inside Photo */}
+        <div className="relative z-10 p-4 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-slate-950/75 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            {current.statusBadge}
           </span>
-          <span className="text-[11px] font-bold tracking-wider uppercase text-sky-300 bg-sky-500/10 border border-sky-500/25 px-2.5 py-1 rounded-full">
-            {current.badgeRight}
+          <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-sky-300 bg-sky-950/80 backdrop-blur-md border border-sky-400/30 px-3 py-1 rounded-full">
+            {current.rightBadge}
           </span>
         </div>
 
-        <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
-            <ActiveIcon className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-sky-400">{current.tag}</p>
-            <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">{current.headline}</h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">{current.subtext}</p>
-          </div>
-        </div>
-
-        <div className="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
-          {current.highlights.map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center gap-1 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg"
+        {/* Bottom Overlay Content inside Photo */}
+        <div className="absolute bottom-0 inset-x-0 z-10 p-4 sm:p-5">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-sky-400 flex items-center gap-1.5">
+            <span>↗</span> {current.corridorTag}
+          </p>
+          <h3 className="text-base sm:text-lg font-extrabold text-white mt-1 leading-snug">
+            {current.headline}
+          </h3>
+          <div className="mt-1.5 flex items-center justify-between gap-3">
+            <p className="text-xs text-slate-300 line-clamp-1">{current.subtext}</p>
+            <Link
+              href="/quote"
+              className="inline-flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 shrink-0"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-sky-400" /> {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-          <span className="text-xs text-slate-400">{current.footerLeft}</span>
-          <Link
-            href="/quote"
-            className="inline-flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 transition"
-          >
-            Enquire Now <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+              Enquire Now <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Operational Line */}
-      <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-        <span className="font-semibold text-slate-200">India-Based Operations → Global Business Support</span>
-        <span className="text-slate-400">Serving businesses across international markets.</span>
+      {/* Bottom Footer Strip inside Card */}
+      <div className="mt-3.5 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs px-1">
+        <span className="font-semibold text-slate-200">
+          India-Based Operations → Global Business Support
+        </span>
+        <span className="text-slate-400">Serving international markets</span>
       </div>
     </div>
   );
