@@ -18,6 +18,8 @@ import {
   Building2,
 } from "lucide-react";
 import HeroShowcase from "./components/HeroShowcase";
+import TypewriterHeadline from "./components/TypewriterHeadline";
+import Reveal from "./components/Reveal";
 
 export default function HomePage() {
   const divisions = [
@@ -116,68 +118,92 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="bg-white">
-      {/* 1. HERO SECTION */}
-      <section className="bg-[#060D1F] text-white py-16 sm:py-24 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div className="bg-white overflow-x-hidden">
+      {/* 1. HERO SECTION WITH AMBIENT GLOW & LIVE TYPEWRITER */}
+      <section className="relative bg-[#060D1F] text-white py-16 sm:py-24 border-b border-slate-800 overflow-hidden">
+        {/* Subtle Enterprise Radial Glow & Grid */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 w-[28rem] h-[28rem] rounded-full bg-cyan-500/10 blur-3xl" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-widest bg-sky-500/10 border border-sky-500/30 px-3.5 py-1.5 rounded-full">
+            <span
+              className="inline-flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-widest bg-sky-500/10 border border-sky-500/30 px-3.5 py-1.5 rounded-full"
+              style={{ animation: "fadeIn 0.5s ease-out" }}
+            >
               <Globe2 className="w-3.5 h-3.5" /> Global Logistics, Export-Import & Outsourcing Partner
             </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+            <h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight"
+              style={{ animation: "fadeIn 0.7s ease-out" }}
+            >
               Scale Your Business{" "}
-              <span className="text-sky-400">Globally with Confidence.</span>
+              <br className="hidden sm:inline" />
+              <TypewriterHeadline />
             </h1>
 
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            <p
+              className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl"
+              style={{ animation: "fadeIn 0.85s ease-out" }}
+            >
               RoutePilot connects businesses with trusted international shipping lines, air cargo operators, and offshore BPO & IT outsourcing teams to simplify global growth.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div
+              className="flex flex-wrap gap-4 pt-2"
+              style={{ animation: "fadeIn 1s ease-out" }}
+            >
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-sky-500/20 transition"
+                className="group inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition-all duration-300"
               >
-                Enquire Now <ArrowRight className="w-4 h-4" />
+                Enquire Now{" "}
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-7 py-3.5 rounded-xl transition"
+                className="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/50 text-white font-semibold px-7 py-3.5 rounded-xl hover:-translate-y-0.5 transition-all duration-300"
               >
                 Explore Solutions
               </Link>
             </div>
 
-            {/* Bottom Three Highlights (Client Approved) */}
+            {/* Bottom Three Highlights */}
             <div className="pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div>
-                <p className="text-base font-extrabold text-white">Global Logistics</p>
+              <div className="group">
+                <p className="text-base font-extrabold text-white group-hover:text-sky-400 transition-colors">
+                  Global Logistics
+                </p>
                 <p className="text-xs text-slate-400 mt-0.5">Air, Sea & Land Freight</p>
               </div>
-              <div>
-                <p className="text-base font-extrabold text-sky-400">Business Outsourcing</p>
+              <div className="group">
+                <p className="text-base font-extrabold text-sky-400">
+                  Business Outsourcing
+                </p>
                 <p className="text-xs text-slate-400 mt-0.5">BPO & Back-Office Support</p>
               </div>
-              <div>
-                <p className="text-base font-extrabold text-white">IT Solutions</p>
+              <div className="group">
+                <p className="text-base font-extrabold text-white group-hover:text-sky-400 transition-colors">
+                  IT Solutions
+                </p>
                 <p className="text-xs text-slate-400 mt-0.5">Software & Digital Services</p>
               </div>
             </div>
           </div>
 
           {/* Right Column: Interactive Photo Showcase */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6" style={{ animation: "fadeIn 0.9s ease-out" }}>
             <HeroShowcase />
           </div>
         </div>
       </section>
 
-      {/* 2. CORE DIVISIONS (DETAILED 3-PILLAR SECTION) */}
+      {/* 2. CORE DIVISIONS */}
       <section className="py-18 sm:py-24 bg-slate-50 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <p className="text-sky-600 text-xs font-bold uppercase tracking-widest">
               Core Business Verticals
             </p>
@@ -187,19 +213,20 @@ export default function HomePage() {
             <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
               Whether you are moving commercial cargo across continents or building high-efficiency offshore BPO and engineering teams in India, RoutePilot delivers end-to-end operational reliability.
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {divisions.map((div) => {
+            {divisions.map((div, idx) => {
               const Icon = div.icon;
               return (
-                <div
+                <Reveal
                   key={div.title}
-                  className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xs hover:shadow-lg transition flex flex-col justify-between"
+                  delay={idx * 120}
+                  className="group bg-white rounded-3xl p-8 border border-slate-200 shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-sky-400 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-2xl bg-sky-50 group-hover:bg-sky-500 text-sky-600 group-hover:text-slate-950 flex items-center justify-center transition-colors duration-300">
                         <Icon className="w-6 h-6" />
                       </div>
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -225,7 +252,7 @@ export default function HomePage() {
                       href={div.href}
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 hover:text-sky-700"
                     >
-                      Explore Division <ArrowRight className="w-4 h-4" />
+                      Explore Division <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                     <Link
                       href="/quote"
@@ -234,7 +261,7 @@ export default function HomePage() {
                       Enquire →
                     </Link>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -244,7 +271,7 @@ export default function HomePage() {
       {/* 3. WHY CHOOSE ROUTEPILOT */}
       <section className="py-18 sm:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto">
+          <Reveal className="text-center max-w-2xl mx-auto">
             <p className="text-sky-600 text-xs font-bold uppercase tracking-widest">
               The RoutePilot Advantage
             </p>
@@ -254,32 +281,33 @@ export default function HomePage() {
             <p className="mt-3 text-slate-600 text-sm sm:text-base">
               We combine India-based operational efficiency with international service standards across every shipment and outsourcing engagement.
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {advantages.map((adv) => {
+            {advantages.map((adv, idx) => {
               const Icon = adv.icon;
               return (
-                <div
+                <Reveal
                   key={adv.title}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition"
+                  delay={idx * 100}
+                  className="group p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-400 hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-slate-950 text-sky-400 flex items-center justify-center mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-slate-950 group-hover:bg-sky-500 text-sky-400 group-hover:text-slate-950 flex items-center justify-center mb-4 transition-colors duration-300">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-slate-950">{adv.title}</h3>
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{adv.desc}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. HOW IT WORKS (4-STEP WORKFLOW) */}
+      {/* 4. HOW IT WORKS */}
       <section className="py-18 sm:py-24 bg-[#060D1F] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="text-sky-400 text-xs font-bold uppercase tracking-widest">
                 Streamlined Execution
@@ -294,29 +322,30 @@ export default function HomePage() {
             >
               Start Your Enquiry <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {steps.map((item) => (
-              <div
+            {steps.map((item, idx) => (
+              <Reveal
                 key={item.step}
-                className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3"
+                delay={idx * 110}
+                className="bg-slate-900/80 border border-slate-800 hover:border-sky-400/60 rounded-2xl p-6 space-y-3 hover:-translate-y-1 transition-all duration-300"
               >
                 <span className="inline-block text-xs font-extrabold tracking-widest text-sky-400 bg-sky-500/10 border border-sky-500/25 px-3 py-1 rounded-full">
                   STEP {item.step}
                 </span>
                 <h3 className="text-lg font-bold text-white">{item.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. INDUSTRIES & GLOBAL REACH PREVIEW */}
+      {/* 5. INDUSTRIES & GLOBAL REACH */}
       <section className="py-18 sm:py-24 bg-slate-50 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-4">
+          <Reveal className="lg:col-span-5 space-y-4">
             <span className="inline-flex items-center gap-1.5 text-sky-600 text-xs font-bold uppercase tracking-widest">
               <Award className="w-4 h-4" /> Industries & Global Corridors
             </span>
@@ -334,25 +363,26 @@ export default function HomePage() {
                 View All Industries <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {sectors.map((sec) => {
+            {sectors.map((sec, idx) => {
               const Icon = sec.icon;
               return (
-                <Link
-                  key={sec.name}
-                  href="/industries"
-                  className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-sky-400 shadow-xs transition flex items-center gap-4"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-950 text-sm sm:text-base">{sec.name}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Logistics • BPO • IT Solutions</p>
-                  </div>
-                </Link>
+                <Reveal key={sec.name} delay={idx * 90}>
+                  <Link
+                    href="/industries"
+                    className="group bg-white p-6 rounded-2xl border border-slate-200 hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 shadow-xs transition-all duration-300 flex items-center gap-4"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-sky-50 group-hover:bg-sky-500 text-sky-600 group-hover:text-slate-950 flex items-center justify-center shrink-0 transition-colors duration-300">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-slate-950 text-sm sm:text-base">{sec.name}</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">Logistics • BPO • IT Solutions</p>
+                    </div>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -362,7 +392,7 @@ export default function HomePage() {
       {/* 6. FINAL CTA SECTION */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#060D1F] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <Reveal className="bg-[#060D1F] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-2xl">
             <div className="space-y-2.5 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4" /> Ready to Scale Globally?
@@ -390,7 +420,7 @@ export default function HomePage() {
                 <MessageCircle className="w-4 h-4" /> WhatsApp Us
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
