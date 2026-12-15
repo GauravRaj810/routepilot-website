@@ -1,87 +1,23 @@
-@import "tailwindcss";
-
-/* Crisp high-contrast inputs across all forms */
-input,
-select,
-textarea {
-  color: #0f172a !important;
-  background-color: #ffffff !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #64748b !important;
-  opacity: 1 !important;
-}
-
-/* Smooth infinite animations for Hero Logistics Radar */
-@keyframes dashMove {
-  to {
-    stroke-dashoffset: -48;
-  }
-}
+﻿@import "tailwindcss";
 
 @keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
 }
 
-@keyframes planeFly {
-  0% {
-    transform: translate(0px, 0px) rotate(-12deg);
-  }
-  50% {
-    transform: translate(18px, -12px) rotate(-8deg);
-  }
-  100% {
-    transform: translate(0px, 0px) rotate(-12deg);
-  }
+@keyframes waveHand {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(18deg); }
+  50% { transform: rotate(-10deg); }
+  75% { transform: rotate(16deg); }
 }
 
-@keyframes shipSail {
-  0%, 100% {
-    transform: translateX(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateX(14px) rotate(1.5deg);
-  }
+@keyframes blinkEyes {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
 }
 
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.8;
-  }
-  70% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-}
-
-.animate-dash {
-  animation: dashMove 2.2s linear infinite;
-}
-
-.animate-float {
-  animation: floatSlow 4s ease-in-out infinite;
-}
-
-.animate-plane {
-  animation: planeFly 5s ease-in-out infinite;
-}
-
-.animate-ship {
-  animation: shipSail 4.5s ease-in-out infinite;
-}
-
-.animate-pulse-ring {
-  animation: pulseRing 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

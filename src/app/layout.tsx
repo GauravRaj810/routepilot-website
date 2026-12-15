@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+﻿import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
-const inter = Inter({ subsets: ["latin"] });
+import RoutePilotMascot from "./components/RoutePilotMascot";
+import GlobalMotionLayer from "./components/GlobalMotionLayer";
 
 export const metadata: Metadata = {
-  title: "RoutePilot | India’s Export, Import & International Shipping Partner",
+  title: "RoutePilot | Global Logistics, BPO & IT Outsourcing",
   description:
-    "Scale your business globally with confidence. RoutePilot connects Indian exporters and importers with reliable international shipping and freight partners.",
+    "India-based global business solutions partner for International Logistics (Sea, Air & Land), BPO Operations, and IT Software Services.",
 };
 
 export default function RootLayout({
@@ -18,11 +17,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-slate-50 text-slate-900 flex flex-col min-h-screen`}>
+    <html lang="en">
+      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
+        <GlobalMotionLayer />
         <Navbar />
-        <main className="flex-grow">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
+        <RoutePilotMascot />
       </body>
     </html>
   );
