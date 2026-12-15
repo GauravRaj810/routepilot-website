@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { Mail, Phone, MapPin, MessageCircle, Send, CheckCircle2, Loader2 } from "lucide-react";
 
-const WHATSAPP_NUMBER = "919999999999";
+const WHATSAPP_NUMBER = "916203728269";
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
@@ -78,7 +78,7 @@ export default function ContactPage() {
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <Phone className="w-6 h-6 text-sky-600 mb-2" />
             <h3 className="font-bold text-slate-900">Phone / WhatsApp</h3>
-            <p className="text-sm text-slate-600 mt-1">+91 99999 99999</p>
+            <p className="text-sm text-slate-600 mt-1">+91 62037 28269</p>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
@@ -91,7 +91,7 @@ export default function ContactPage() {
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <MapPin className="w-6 h-6 text-sky-600 mb-2" />
             <h3 className="font-bold text-slate-900">Office Location</h3>
-            <p className="text-sm text-slate-600 mt-1">India — Pan-India & Global Operations</p>
+            <p className="text-sm text-slate-600 mt-1">India â€” Pan-India & Global Operations</p>
           </div>
         </div>
 

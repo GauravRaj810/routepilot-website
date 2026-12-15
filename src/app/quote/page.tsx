@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { Send, Handshake, ShieldCheck, CheckCircle2, Loader2 } from "lucide-react";
 
-const WHATSAPP_NUMBER = "919999999999";
+const WHATSAPP_NUMBER = "916203728269";
 
 export default function QuoteAndPartnerPage() {
   const [quoteLoading, setQuoteLoading] = useState(false);
